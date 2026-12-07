@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prints today's edition of The Karnik Times: every SVG in assets/paper/ plus README.md.
+"""Prints today's edition of the Kaustubh Karnik front page: every SVG in assets/paper/ plus README.md.
 
 Each page is typeset here by hand: text is measured with the real font metrics, so lines wrap
 and justify like newsprint. Fonts are subset to the characters a page uses and embedded in it,
@@ -35,7 +35,6 @@ REPO_URL = f"https://github.com/{USER}"
 ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "assets" / "fonts"
 OUT = ROOT / "assets" / "paper"
-DATA = ROOT / "data"
 W = 880
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(IST)
@@ -52,7 +51,6 @@ THEMES = {
 # Fonts: OFL-licensed, see assets/fonts/README.md
 # ---------------------------------------------------------------------------------------------
 FONT_SPECS = {
-    "black": ("UnifrakturMaguntia-Book.ttf", None),                                   # masthead
     "display": ("newsreader-latin-opsz-normal.woff2", {"wght": 700, "opsz": 60}),     # headlines
     "serif": ("newsreader-latin-opsz-normal.woff2", {"wght": 430, "opsz": 14}),       # body copy
     "italic": ("newsreader-latin-opsz-italic.woff2", {"wght": 430, "opsz": 16}),      # decks, captions
@@ -218,7 +216,7 @@ def roman(n: int) -> str:
 # Live data: the contribution calendar (public HTML, no token needed) and repo languages
 # ---------------------------------------------------------------------------------------------
 def http(url: str, api: bool = False) -> bytes:
-    headers = {"User-Agent": "the-karnik-times"}
+    headers = {"User-Agent": "kaustubh-karnik-profile"}
     if api:
         headers["Accept"] = "application/vnd.github+json"
         if TOKEN:
@@ -308,7 +306,7 @@ TICKER = [
     "TRACK WIN AT HACKTU 7.0, THAPAR UNIVERSITY",
     "TOP 5 AT SMART INDIA HACKATHON 2024",
     "FINAL-YEAR AI & DATA SCIENCE AT VESIT, CGPA 8.78",
-    "KARNIK SEEKS ZERO-TO-ONE TEAM, INTERVIEWS OPEN",
+    "KAUSTUBH SEEKS ZERO-TO-ONE TEAM, INTERVIEWS OPEN",
 ]
 
 LEAD = dict(
@@ -316,7 +314,7 @@ LEAD = dict(
     head="Local engineer teaches machines to read 10,000 financial documents",
     deck="At Thought Paradigm, a new retrieval pipeline cut cross-document contamination by 40%, and AI agents took over the bookkeeping.",
     byline="BY KAUSTUBH KARNIK  ·  SOFTWARE DEVELOPMENT INTERN, THOUGHT PARADIGM  ·  DEC 2025 – JUN 2026",
-    body=("At Thought Paradigm, Karnik built KnowTrace, a production retrieval-augmented generation system "
+    body=("At Thought Paradigm, Kaustubh built KnowTrace, a production retrieval-augmented generation system "
           "that searches more than 10,000 financial documents with HuggingFace, PyTorch and pgvector. A "
           "multi-stage pipeline of BM25, reranking and MMR cut cross-document contamination by 40%. He then "
           "put LangGraph agents to work on the books: with fuzzy matching and human-in-the-loop checkpoints, "
@@ -356,7 +354,7 @@ STORIES = [
     dict(slug="vsm-forms", url="https://vsm-forms.vercel.app", section="COMMUNITY", art="forms",
          head="Volunteer builds sign-up site for a Dombivli NGO",
          deck="VSM Forms puts Vivekanand Seva Mandal's registrations and initiatives online, in one place.",
-         body=("Karnik volunteered with the Mandal from 2023 to 2025, supporting technical education for "
+         body=("Kaustubh volunteered with the Mandal from 2023 to 2025, supporting technical education for "
                "underprivileged communities. The site, built with Next.js and TypeScript, gives the "
                "organisation, running since 1991, a single home for its forms."),
          tech="NEXT.JS · TYPESCRIPT · VERCEL", stamp=("LIVE", "ON VERCEL")),
@@ -397,7 +395,7 @@ COUPONS = [
 # Pages
 # ---------------------------------------------------------------------------------------------
 def masthead(theme: str, ticker: list[str]) -> Page:
-    p = Page(theme, "The Karnik Times: Kaustubh Karnik, AI/ML and backend engineer", height=262)
+    p = Page(theme, "Kaustubh Karnik: AI/ML and backend engineer", height=262)
     issue = f"VOL. {roman(NOW.year - 2022)}  ·  NO. {NOW.timetuple().tm_yday}"
     date = f"{NOW:%A}, {NOW.day} {NOW:%B %Y}".upper()
     p.text(24, 30, issue, "sans", 10, "muted", ls=1.6)
@@ -420,9 +418,9 @@ def masthead(theme: str, ticker: list[str]) -> Page:
         p.text(rx + 146, y, pg, "sans", 9.5, "muted", "end")
         p.rule(rx + 14 + measure("serif", name, 11.5), y - 2, rx + 132 - measure("sans", pg, 9.5), 0.8, "faint", "1 2.5")
 
-    title = "The Karnik Times"
-    size = fit("black", title, 480, 86)
-    p.text(W / 2, 124, title, "black", size, anchor="middle")
+    title = "Kaustubh Karnik"
+    size = fit("display", title, 470, 66)
+    p.text(W / 2, 122, title, "display", size, anchor="middle")
     p.text(W / 2, 148, "Retrieval, agents and full-stack dispatches, since 2023", "italic", 13, "muted", "middle")
     p.add(f'<rect x="24" y="161" width="{W - 48}" height="3" fill="{p.c("ink")}"/>')
     p.rule(24, 168.5, W - 24)
@@ -641,8 +639,8 @@ WEEKDAYS = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturd
 def markets(theme: str, m: dict) -> Page:
     p = Page(theme, "Markets: Kaustubh Karnik's GitHub contributions over the last 52 weeks, charted like a stock", height=352)
     section_head(p, "MARKETS", f"Data: GitHub contributions, closing {NOW.day} {NOW:%b %Y}")
-    p.text(24, 102, "$KRNK", "wide", 26)
-    p.text(24 + measure("wide", "$KRNK", 26) + 12, 100, "KARNIK COMMIT EXCHANGE  ·  52 WEEKS", "sans", 9, "muted", ls=1.4)
+    p.text(24, 102, "$KSTB", "wide", 26)
+    p.text(24 + measure("wide", "$KSTB", 26) + 12, 100, "KAUSTUBH COMMIT EXCHANGE  ·  52 WEEKS", "sans", 9, "muted", ls=1.4)
     total = f"{m['total']:,}"
     p.text(24, 146, total, "display", 42)
     tx = 24 + measure("display", total, 42) + 10
@@ -769,13 +767,6 @@ def classifieds(theme: str) -> Page:
     return p
 
 
-def letters_head(theme: str) -> Page:
-    p = Page(theme, "Letters to the editor", height=86)
-    section_head(p, "LETTERS TO THE EDITOR", "Say hello, give feedback or pitch a story")
-    p.text(24, 80, "Open an issue titled “Letter: …” and the press prints the latest five here, within a minute.", "italic", 13, "muted")
-    return p
-
-
 def coupon(theme: str, label: str, line: str) -> Page:
     p = Page(theme, f"{label}: {line}", width=210, height=74)
     p.add(f'<rect x="5" y="5" width="200" height="64" fill="none" stroke="{p.c("ink")}" stroke-width="1.4" stroke-dasharray="6 4"/>')
@@ -794,29 +785,17 @@ def footer(theme: str) -> Page:
 
 
 # ---------------------------------------------------------------------------------------------
-# README and letters
+# README
 # ---------------------------------------------------------------------------------------------
 def picture(name: str, alt: str, width: str = "100%") -> str:
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/paper/{name}-night.svg" />'
             f'<img src="assets/paper/{name}-morning.svg" width="{width}" alt="{esc(alt)}" /></picture>')
 
 
-def letters_md() -> str:
-    path = DATA / "letters.json"
-    letters = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
-    if not letters:
-        return "> *No letters yet. Be the first to write in.*\n"
-    out = []
-    for l in letters[-5:][::-1]:
-        out.append(f"> “{l['text']}”  \n> — **@{l['login']}**, {l['date']}\n")
-    return "\n".join(out)
-
-
 def write_readme(alts: dict[str, str]) -> None:
-    new_letter = f"{REPO_URL}/{USER}/issues/new?title=Letter%3A%20&body=Dear%20editor%2C%0A%0A"
     stories = [f'<a href="{s["url"]}">{picture(s["slug"], alts[s["slug"]], "49%")}</a>' for s in STORIES]
     coupons = "".join(f'<a href="{href}">{picture(f"coupon-{slug}", f"{label}: {line}", "24%")}</a>' for slug, href, label, line in COUPONS)
-    readme = f"""<!-- The Karnik Times. Generated by scripts/build.py every morning: edit the script, not this file. -->
+    readme = f"""<!-- Kaustubh Karnik's front page. Generated by scripts/build.py every morning: edit the script, not this file. -->
 <div align="center">
 
 <a href="{SITE}">{picture("masthead", alts["masthead"])}</a>
@@ -833,15 +812,6 @@ def write_readme(alts: dict[str, str]) -> None:
 
 {picture("classifieds", alts["classifieds"])}
 
-{picture("letters", alts["letters"])}
-
-</div>
-
-{letters_md()}
-<div align="center">
-
-**[✉️ Write to the editor]({new_letter})**
-
 {coupons}
 
 {picture("footer", alts["footer"])}
@@ -857,7 +827,7 @@ def main() -> None:
     portrait = avatar()
     ticker = list(TICKER)
     if m["ok"]:
-        ticker.insert(1, f"$KRNK CLOSES AT {m['total']:,} CONTRIBUTIONS FOR THE YEAR")
+        ticker.insert(1, f"$KSTB CLOSES AT {m['total']:,} CONTRIBUTIONS FOR THE YEAR")
     alts: dict[str, str] = {}
     for theme in THEMES:
         pages = {
@@ -866,7 +836,6 @@ def main() -> None:
             "markets": markets(theme, m),
             "sports": sports(theme),
             "classifieds": classifieds(theme),
-            "letters": letters_head(theme),
             "footer": footer(theme),
         }
         tallest = max(story(theme, s).natural for s in STORIES)

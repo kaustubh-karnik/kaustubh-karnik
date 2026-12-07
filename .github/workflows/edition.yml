@@ -1,5 +1,5 @@
-# Prints a new edition of The Karnik Times every morning at 06:00 IST: fresh date, fresh $KRNK
-# market data. Also runs when the press itself (scripts/, assets/fonts/, data/) changes.
+# Prints a new edition of the profile front page every morning at 06:00 IST: fresh date, fresh $KSTB
+# market data. Also runs when the press itself (scripts/, assets/fonts/) changes.
 name: Daily edition
 
 on:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/**", "assets/fonts/**", "data/**", ".github/workflows/edition.yml"]
+    paths: ["scripts/**", "assets/fonts/**", ".github/workflows/edition.yml"]
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit the edition
         run: |
-          git config user.name "the-karnik-times[bot]"
+          git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A README.md assets/paper
           git diff --cached --quiet && exit 0
