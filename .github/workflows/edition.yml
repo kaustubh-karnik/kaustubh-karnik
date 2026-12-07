@@ -1,14 +1,12 @@
-# Prints a new edition of the profile front page every morning at 06:00 IST: fresh date, fresh $KSTB
-# market data. Also runs when the press itself (scripts/, assets/fonts/) changes.
+# Prints a new edition of The Kaustubh Dispatch every morning at 06:00 IST: fresh date, fresh $KSTB
+# market data. Deliberately not run on push: a bot commit right after every push left local
+# branches behind. Run it by hand from the Actions tab ("Run workflow") if you need a reprint now.
 name: Daily edition
 
 on:
   schedule:
     - cron: "30 0 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["scripts/**", "assets/fonts/**", ".github/workflows/edition.yml"]
 
 permissions:
   contents: write
