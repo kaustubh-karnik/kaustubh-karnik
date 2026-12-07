@@ -1,0 +1,40 @@
+# Prints a new edition of The Karnik Times every morning at 06:00 IST: fresh date, fresh $KRNK
+# market data. Also runs when the press itself (scripts/, assets/fonts/, data/) changes.
+name: Daily edition
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", "assets/fonts/**", "data/**", ".github/workflows/edition.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: press
+  cancel-in-progress: false
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools brotli pillow
+      - run: python scripts/build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the edition
+        run: |
+          git config user.name "the-karnik-times[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md assets/paper
+          git diff --cached --quiet && exit 0
+          git commit -m "Print the $(TZ=Asia/Kolkata date '+%-d %b %Y') edition"
+          git pull --rebase && git push

@@ -1,0 +1,42 @@
+# Prints a reader's letter: when someone opens an issue titled "Letter: ...", file it in
+# data/letters.json, reprint the paper, then thank the writer and close the issue.
+# The issue text is only ever read from the event file by scripts/letters.py, never put into a shell.
+name: Letters to the editor
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: press
+  cancel-in-progress: false
+
+jobs:
+  print-letter:
+    if: startsWith(github.event.issue.title, 'letter') && github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools brotli pillow
+      - run: python scripts/letters.py && python scripts/build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit the letter
+        run: |
+          git config user.name "the-karnik-times[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A README.md assets/paper data
+          git diff --cached --quiet || { git commit -m "Print letter #${{ github.event.issue.number }}" && git pull --rebase && git push; }
+      - name: Thank the writer
+        run: gh issue close "${{ github.event.issue.number }}" --comment "Thanks for writing in! Your letter is now printed on the front page of The Karnik Times. 🗞️"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
