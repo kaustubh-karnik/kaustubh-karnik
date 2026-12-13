@@ -331,12 +331,12 @@ LEAD = dict(
 STORIES = [
     dict(slug="mpm-build", url=f"{REPO_URL}/MPM-Build", section="TECHNOLOGY", art="gate",
          head="Coding agent fixes bugs, then lets the tests decide",
-         deck="MPM Build, open source and self-hosted, turns GitHub issues and Jira tickets into tested code changes.",
+         deck="MPM Build runs on your own machine and turns GitHub issues and Jira tickets into tested code changes.",
          body=("It runs the tests before and after each change and compares the two, instead of trusting the model. "
                "Every session gets its own Docker sandbox, and a second LLM reviews the result against the ticket. "
                "It works with OpenAI, Anthropic, Gemini or local Ollama models, and switches to another when one fails. "
                "More than 590 automated tests guard the agent itself."),
-         tech="FASTAPI · NEXT.JS · POSTGRESQL · DOCKER", stamp=("TOP 12", "VELORA · MIT PUNE")),
+         tech="FASTAPI · NEXT.JS · POSTGRESQL · DOCKER", stamp=("OPEN SOURCE", "APACHE 2.0 · SELF-HOSTED")),
     dict(slug="popreels", url="https://popreels.kaustubhkarnik.dev", section="CULTURE", art="reels",
          head="New short-video app shrinks clips before they leave your phone",
          deck="PopReels brings a snap-scrolling feed, likes, follows and live DMs, and runs on AWS for ~30% less.",
@@ -627,7 +627,7 @@ def story(theme: str, s: dict, height: int | None = None) -> Page:
     y = set_lines(p, wrap(s["head"], "display", 23, first), M, 68, "display", 23, 26)
     y = set_lines(p, wrap(s["deck"], "italic", 14, IW), M, y + 2, "italic", 14, 19, "muted")
     art(p, s["art"], M, y + 2, IW, 128)
-    stamp(p, SW - M - bw / 2 + 2, 46, big, small, -6)
+    stamp(p, SW - M - bw / 2 + 2, 46 if bw < 170 else 42, big, small, -6 if bw < 170 else -2.5)  # a wide stamp tilts less, to clear the headline
     y = set_lines(p, wrap(s["body"], "serif", 13, IW), M, y + 152, "serif", 13, 18, width=IW, justify=True)
     natural = y + 40
     p.h = height or math.ceil(natural)
