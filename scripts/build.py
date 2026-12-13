@@ -302,7 +302,7 @@ def avatar() -> Image.Image:
 # ---------------------------------------------------------------------------------------------
 TICKER = [
     "RAG PIPELINE CUTS CROSS-DOCUMENT CONTAMINATION BY 40%",
-    "OPEN-SOURCE CODING AGENT VERIFIES 9 OF 9 FIXES FOR $0.04",
+    "OPEN-SOURCE AI AGENT TURNS TICKETS INTO TESTED CODE",
     "POPREELS LIVE ON AWS GRAVITON, COMPUTE BILL DOWN ~30%",
     "TRACK WIN AT HACKTU 7.0, THAPAR UNIVERSITY",
     "TOP 5 AT SMART INDIA HACKATHON 2024",
@@ -334,9 +334,9 @@ STORIES = [
          deck="MPM Build, open source and self-hosted, turns GitHub issues and Jira tickets into tested code changes.",
          body=("It runs the tests before and after each change and compares the two, instead of trusting the model. "
                "Every session gets its own Docker sandbox, and a second LLM reviews the result against the ticket. "
-               "It verified 9 of 9 fixes in its maker's own benchmark for $0.04. The project began at the Velora "
-               "Hackathon, MIT Pune, finishing in the top 12."),
-         tech="FASTAPI · NEXT.JS · POSTGRESQL · DOCKER", stamp=("9/9", "FIXES VERIFIED")),
+               "It works with OpenAI, Anthropic, Gemini or local Ollama models, and switches to another when one fails. "
+               "More than 590 automated tests guard the agent itself."),
+         tech="FASTAPI · NEXT.JS · POSTGRESQL · DOCKER", stamp=("TOP 12", "VELORA · MIT PUNE")),
     dict(slug="popreels", url="https://popreels.kaustubhkarnik.dev", section="CULTURE", art="reels",
          head="New short-video app shrinks clips before they leave your phone",
          deck="PopReels brings a snap-scrolling feed, likes, follows and live DMs, and runs on AWS for ~30% less.",
