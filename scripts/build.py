@@ -302,7 +302,7 @@ def avatar() -> Image.Image:
 # ---------------------------------------------------------------------------------------------
 TICKER = [
     "RAG PIPELINE CUTS CROSS-DOCUMENT CONTAMINATION BY 40%",
-    "SEVEN AI AGENTS TURN JIRA TICKETS INTO TESTED PATCHES",
+    "OPEN-SOURCE CODING AGENT VERIFIES 9 OF 9 FIXES FOR $0.04",
     "POPREELS LIVE ON AWS GRAVITON, COMPUTE BILL DOWN ~30%",
     "TRACK WIN AT HACKTU 7.0, THAPAR UNIVERSITY",
     "TOP 5 AT SMART INDIA HACKATHON 2024",
@@ -323,20 +323,20 @@ LEAD = dict(
           "through an async ingestion pipeline on Celery and Redis, deployed on GCP. To keep the bill honest, "
           "he benchmarked Groq, Cerebras and OpenRouter against open models including Qwen3, DeepSeek-R1 and Llama 4."),
     stack="FILED UNDER: RAG · LANGGRAPH · PGVECTOR · CELERY · REDIS · GCP",
-    caption=("Our correspondent's preferred office: a campfire in the Sahyadris. He has led weekend treks "
-             "for groups of 15–30 with Treks & Trails since 2023."),
+    caption=("Our correspondent's preferred office: a campfire in the Sahyadris. He led weekend treks "
+             "for groups of 15–30 with Treks & Trails from April 2024 to January 2025."),
     numbers=[("10k+", "DOCUMENTS INDEXED"), ("40%", "LESS CONTAMINATION"), ("8.78", "CGPA AT VESIT"), ("2027", "GRADUATING")],
 )
 
 STORIES = [
-    dict(slug="mpm-build", url=f"{REPO_URL}/MPM-Build", section="TECHNOLOGY", art="agents",
-         head="Seven AI agents fix bugs while their maker sleeps",
-         deck="MPM Build reads Jira incident tickets and ships validated code patches, no human in the loop.",
-         body=("Built for the Velora Hackathon at MIT Pune, where it finished in the top 12, the LangGraph system "
-               "finds the right code through GitHub MCP, using repo profiling and symbol graphs. LLM calls fail over "
-               "across Cerebras, OpenRouter and Groq, and every patch must pass a Docker sandbox of pytest, Jest "
-               "and compile checks before it leaves."),
-         tech="LANGGRAPH · GITHUB MCP · DOCKER · PYTHON", stamp=("TOP 12", "VELORA · MIT PUNE")),
+    dict(slug="mpm-build", url=f"{REPO_URL}/MPM-Build", section="TECHNOLOGY", art="gate",
+         head="Coding agent fixes bugs, then lets the tests decide",
+         deck="MPM Build, open source and self-hosted, turns GitHub issues and Jira tickets into tested code changes.",
+         body=("It runs the tests before and after each change and compares the two, instead of trusting the model. "
+               "Every session gets its own Docker sandbox, and a second LLM reviews the result against the ticket. "
+               "It verified 9 of 9 fixes in its maker's own benchmark for $0.04. The project began at the Velora "
+               "Hackathon, MIT Pune, finishing in the top 12."),
+         tech="FASTAPI · NEXT.JS · POSTGRESQL · DOCKER", stamp=("9/9", "FIXES VERIFIED")),
     dict(slug="popreels", url="https://popreels.kaustubhkarnik.dev", section="CULTURE", art="reels",
          head="New short-video app shrinks clips before they leave your phone",
          deck="PopReels brings a snap-scrolling feed, likes, follows and live DMs, and runs on AWS for ~30% less.",
@@ -533,25 +533,30 @@ def art(p: Page, kind: str, x, y, w, h) -> None:
     ink, acc, paper, faint = p.c("ink"), p.c("accent"), p.c("paper"), p.c("faint")
     sw = 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
     a = p.add
-    if kind == "agents":
+    if kind == "gate":
         a(f'<rect x="{x + 6}" y="{y + 28}" width="64" height="76" rx="4" fill="{paper}" stroke="{ink}" {sw}/>')
-        p.text(x + 38, y + 46, "BUG #482", "sans", 8, "accent", "middle", 1)
+        p.text(x + 38, y + 46, "INC-004", "sans", 8, "accent", "middle", 1)
         for k in range(4):
             p.rule(x + 16, y + 60 + k * 10, x + 60 - (k % 2) * 14, 1.6, "faint")
-        pts = [(x + 104 + k * 33, y + 66 + (-1) ** k * 22) for k in range(7)]
-        path = f"M{x + 72} {y + 66} " + " ".join(f"L{px} {py}" for px, py in pts) + f" L{x + w - 74} {y + 66}"
-        a(f'<path d="{path}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-dasharray="5 5" class="flow"/>')
+        fx, mid = x + w - 70, y + 66
+        steps = [(x + 106 + k * (fx - x - 142) / 3, label) for k, label in enumerate(["TEST", "FIX", "TEST", "REVIEW"])]
+        a(f'<path d="M{x + 72} {mid}H{fx - 2}" fill="none" stroke="{ink}" stroke-width="1.6" stroke-dasharray="5 5" class="flow"/>')
         p.css.append(".flow{animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}")
-        for k, (px, py) in enumerate(pts):
-            last = k == 6
-            a(f'<circle cx="{px}" cy="{py}" r="13" fill="{acc if last else paper}" stroke="{ink}" {sw}/>')
-            p.text(px, py + 4, str(k + 1), "sans", 11, "paper" if last else "ink", "middle")
-        fx = x + w - 70
+        # a failed check sends the evidence back to the agent
+        (bx, _), (gx, _) = steps[1], steps[2]
+        a(f'<path d="M{gx} {mid - 15}C{gx} {mid - 44} {bx} {mid - 44} {bx} {mid - 19}" fill="none" stroke="{acc}" {sw}/>'
+          f'<path d="M{bx - 5} {mid - 24}l5 7 5-7" fill="none" stroke="{acc}" {sw}/>')
+        p.text((bx + gx) / 2, mid - 42, "IF IT FAILS", "sans", 8, "accent", "middle", 1)
+        for k, (px, label) in enumerate(steps):
+            gate = k == 2
+            a(f'<circle cx="{px}" cy="{mid}" r="13" fill="{acc if gate else paper}" stroke="{ink}" {sw}/>')
+            p.text(px, mid + 4, str(k + 1), "sans", 11, "paper" if gate else "ink", "middle")
+            p.text(px, mid + 29, label, "sans", 8, "ink", "middle", 1)
         a(f'<path d="M{fx} {y + 28}h46l14 14v62h-60z" fill="{paper}" stroke="{ink}" {sw}/><path d="M{fx + 46} {y + 28}v14h14" fill="none" stroke="{ink}" {sw}/>')
         for k in range(3):
             p.rule(fx + 10, y + 54 + k * 10, fx + 46 - k * 8, 1.6, "faint")
         a(f'<circle cx="{fx + 44}" cy="{y + 92}" r="13" fill="{acc}"/><path d="M{fx + 37} {y + 92}l5 5 9-10" fill="none" stroke="{paper}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>')
-        for lx, label in [(x + 38, "TICKET"), (x + w / 2, "7 AGENTS"), (fx + 30, "PATCH")]:
+        for lx, label in [(x + 38, "TICKET"), (fx + 30, "READY FOR PR")]:
             p.text(lx, y + h - 4, label, "sans", 8, "muted", "middle", 1.2)
     elif kind == "reels":
         cx = x + w / 2
